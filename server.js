@@ -24,12 +24,10 @@ fastify.register(require("@fastify/view"), {
 fastify.register(require("@fastify/http-proxy"), {
   upstream: "https://cdn.glitch.global/defc60de-91f4-447a-9dff-27d7d89d2a91/",
   prefix: "/images",
-  disableCache: true,
-  
-  // add a 200 millisecond delay
-  preHandler: async function (_req, _res, next) {
-    await delay(200);
-    next();
+  replyOptions: {
+    onResponse: (request, reply, res) => {
+      reply.header("content-type", "application/octet-stream");
+    }
   }
 });
 /** end: configure fastly **/

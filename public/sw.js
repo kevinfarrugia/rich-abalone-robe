@@ -26,6 +26,7 @@ self.addEventListener('fetch', (event) => {
         event.respondWith(
             caches.match(event.request).then((cachedResponse) => {
                 if (cachedResponse) {
+                    console.log("Sending cached response.");
                     return cachedResponse;
                 }
                 return fetch(event.request).then((networkResponse) => {
