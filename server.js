@@ -37,30 +37,11 @@ fastify.register(require("@fastify/http-proxy"), {
 fastify.get("/", function (request, reply) {
   let params = {};
 
+  reply.header("content-security-policy", "default-src 'self' data: 'unsafe-inline' *; img-src 'self' data:; connect-src 'none'")
   reply.view("/src/pages/index.hbs", params);
   return reply;
 });
 
-fastify.get("/inverse", function (request, reply) {
-  let params = {};
-
-  reply.view("/src/pages/inverse.hbs", params);
-  return reply;
-});
-
-fastify.get("/no-tao", function (request, reply) {
-  let params = {};
-
-  reply.view("/src/pages/no-tao.hbs", params);
-  return reply;
-});
-
-fastify.get("/text-lcp", function (request, reply) {
-  let params = {};
-
-  reply.view("/src/pages/text-lcp.hbs", params);
-  return reply;
-});
 
 // start the fastify server
 fastify.listen(

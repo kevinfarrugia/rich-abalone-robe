@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LCP candidate: Missing image</title>
+    <title>Service Worker and CSP</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
   </head>
@@ -24,24 +24,18 @@
           alt="Photograph of buildings"
           width="300"
           height="450"
-          style="display:none"
         />
       </div>
-    </main>
+    </main>    
     <script>
-      const image02 = document.getElementById("image-02");
-
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          image02.style.display = "block";          
-          
-          requestAnimationFrame(() => {
-            setTimeout(() => {
-              image02.remove();
-            });
-          });
-        }, 1000);
-      });
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").then((reg) => {
+          console.info("Successfully registered service worker", reg);
+        })
+        .catch((err) => {
+          console.warn("Error whilst registering service worker", err);
+        });
+      }
     </script>
   </body>
 </html>
