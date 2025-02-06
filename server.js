@@ -24,10 +24,19 @@ fastify.register(require("@fastify/view"), {
 fastify.register(require("@fastify/http-proxy"), {
   upstream: "https://cdn.glitch.global/defc60de-91f4-447a-9dff-27d7d89d2a91/",
   prefix: "/images",
+  disableCache: true,
+  
+  // add a 200 millisecond delay
+  preHandler: async function (_req, reply, next) {
+    await delay(200);    
+    next();
+  },
+  
   replyOptions: {
-    onResponse: (request, reply, res) => {
-      reply.header("content-type", "application/octet-stream");
-    }
+    rewriteHeaders: (headers, request) => ({
+      ...headers,
+      "content-type": "application/octet-stream"
+    })
   }
 });
 /** end: configure fastly **/
@@ -35,7 +44,7 @@ fastify.register(require("@fastify/http-proxy"), {
 fastify.get("/", function (request, reply) {
   let params = {};
 
-  reply.header("content-security-policy", "default-src 'self' data: 'unsafe-inline' *; img-src 'self' data:; connect-src 'none'")
+  reply.header("content-security-policy", "img-src 'self' data:; connect-src 'none'")
   reply.view("/src/pages/index.hbs", params);
   return reply;
 });
