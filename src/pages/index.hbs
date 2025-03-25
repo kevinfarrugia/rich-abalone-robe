@@ -79,8 +79,9 @@
             "source": "list",
             "urls": [
               "/page-a",
-              "/page-b",              
-            ]
+              "/page-b"
+            ],
+            "expects_no_vary_search": "params=(\\"id\\")"
           }]
         }`;
         document.body.appendChild(specScript);

@@ -5,16 +5,48 @@
     <title>Speculation Rules and No Vary Search</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
+    <script src="/script.mjs" type="module"></script>
   </head>
   <body>
     <main>
       <div>
         <h2>{{title}}</h2>
+        <h3>
+          ID: {{id}}
+        </h3>
       </div>
       <ul>
         <li>
           <a href="/">Go Back</a>
         </li>
+      </ul>
+      <hr />
+
+      <h2>Speculation Rules API</h2>
+
+      <h3 id="lcp-heading">LCP time: <span id="lcp-time"></span></h3>
+      <div id="lcp-explanation"></div>
+      <ul>
+        <li id="bfcache" class="hidden"><span>Page reactivated from bfcache:
+          </span><code id="bfcache_count">0</code>
+          time(s)</li>
+        <li><span>Initial script execution<span id="during-prerender" hidden>
+              (during prerender)</span>:
+          </span><pre id="initial"></pre>
+        </li>
+        <li id="activation-item" hidden><span>After activation: </span><pre
+            id="activation"
+          ></pre>
+        </li>
+        <li id="no-prerender"><span>
+            This page should be prerendered, but it didn't.
+            <br />Try in a fresh Chrome, it may be due to memory usage of your
+            current browser.</span>
+        </li>
+        <li id="lcp" class="hidden"><span>LCP registered: </span><pre
+            id="lcp_list"
+          ></pre></li>
+        <li id="lcp_finalize"><button>Finalise LCP</button></li>
       </ul>
     </main>
   </body>

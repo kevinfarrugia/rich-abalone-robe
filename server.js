@@ -30,7 +30,8 @@ fastify.get("/", function (request, reply) {
 
 fastify.get("/page-a", function (request, reply) {
   let params = {
-    title: "Page B"
+    title: "Page A",
+    id: request?.query?.id || "N/A"
   };
 
   reply.view("/src/pages/page.hbs", params);
@@ -39,10 +40,11 @@ fastify.get("/page-a", function (request, reply) {
 
 fastify.get("/page-b", function (request, reply) {
   let params = {
-    title: "Page B"
+    title: "Page B",
+    id: request?.query?.id || "N/A"
   };
 
-  reply.header(`No-Vary-Search: params=("id")`);
+  reply.header(`No-Vary-Search`, `params=("id")`);
   reply.view("/src/pages/page.hbs", params);
   return reply;
 });
