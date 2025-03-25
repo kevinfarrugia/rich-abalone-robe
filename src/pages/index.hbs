@@ -11,10 +11,10 @@
       <div>
         <h2>Hello, World!</h2>
         <img
-          src="/images/mauro-lima-cuW4fDsRFL4-unsplash.jpg"
-          alt="Photograph of buildings"
-          width="150"
-          height="275"
+          src="https://cdn.glitch.global/87a533aa-32a1-4a19-bef7-740bd90290bc/nick-fewings-dWK5VEPIVwk-unsplash.jpg?v=1742895636934"
+          alt="Photo of building, architecture, road, and blue in Mellieha, Malta"
+          width="1024"
+          height="768"
         />
       </div>
       <ul>
@@ -28,6 +28,79 @@
           <a href="/page-b?id=2">Page B (ID: 2)</a>
         </li>
       </ul>
+      <hr />
+
+      <h2>Speculation Rules API</h2>
+
+      <ul>
+        <li>Use the API to guide Chrome in prerendering pages that the user is
+          likely to visit.
+          <a href="https://goo.gle/debugging-speculation-rules">Learn more</a></li>
+        <li>
+          <span>API supported in this browser: </span>
+          <code id="browser">Not supported</code>
+        </li>
+        <li><span>Status: </span><code id="status">Not available</code></li>
+        <li>
+          <span>Rules: </span>
+          <pre id="rules">Not available</pre>
+        </li>
+      </ul>
+
+      <hr />
+
+      <p>
+        <a href="https://glitch.com/edit/#!/speculative-rules">View the code on
+          Glitch</a>
+      </p>
     </main>
+    <script>
+      function updateSelector(selector, actionName) {
+        if(selector == '#browser') {
+          document.querySelector(selector).textContent = actionName;
+        }
+        
+        if(selector == '#status') {
+          document.querySelector(selector).textContent = actionName;
+        }
+        
+        if(selector == '#rules') {
+          document.querySelector(selector).innerHTML = actionName;
+        }
+      }
+      
+      function addSpeculationRules() {
+        const specScript = document.createElement('script');
+        specScript.id = 'speculationrules';
+        specScript.type = 'speculationrules';
+        specScript.textContent = `
+        {
+          "prerender": [{
+            "source": "list",
+            "urls": [
+              "/page-a",
+              "/page-b",              
+            ]
+          }]
+        }`;
+        document.body.appendChild(specScript);
+      }
+      
+      function start() {
+        if(!HTMLScriptElement?.supports('speculationrules')) {
+          updateSelector('#browser', 'Not Supported');
+          return;
+        }
+
+        updateSelector('#browser', 'Supported');
+        addSpeculationRules();
+
+        const code = document.querySelector('#speculationrules').text.replaceAll('\n        ','\n').trim();
+        updateSelector('#status', 'Added speculationrules');
+        updateSelector('#rules', code);
+      }
+      
+      start();
+    </script>
   </body>
 </html>
