@@ -1,9 +1,8 @@
-<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Service Worker and CSP</title>
+    <title>Speculation Rules and No Vary Search</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
   </head>
@@ -18,16 +17,17 @@
           height="275"
         />
       </div>
-    </main>    
-    <script>
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("/sw.js").then((reg) => {
-          console.info("Successfully registered service worker", reg);
-        })
-        .catch((err) => {
-          console.warn("Error whilst registering service worker", err);
-        });
-      }
-    </script>
+      <ul>
+        <li>
+          <a href="/page-a">Page A</a>
+        </li>
+        <li>
+          <a href="/page-b?id=1">Page B (ID: 1)</a>
+        </li>
+        <li>
+          <a href="/page-b?id=2">Page B (ID: 2)</a>
+        </li>
+      </ul>
+    </main>
   </body>
 </html>

@@ -19,33 +19,31 @@ fastify.register(require("@fastify/view"), {
     handlebars: Handlebars,
   },
 });
-
-// create a proxy to direct requests to /images to cdn.glitch.global
-fastify.register(require("@fastify/http-proxy"), {
-  upstream: "https://cdn.glitch.global/defc60de-91f4-447a-9dff-27d7d89d2a91/",
-  prefix: "/images",
-  disableCache: true,
-  
-  // add a 200 millisecond delay
-  preHandler: async function (_req, reply, next) {
-    await delay(200);    
-    next();
-  },
-  
-  replyOptions: {
-    rewriteHeaders: (headers, request) => ({
-      ...headers,
-      "content-type": "application/octet-stream"
-    })
-  }
-});
 /** end: configure fastly **/
 
 fastify.get("/", function (request, reply) {
   let params = {};
 
-  reply.header("content-security-policy", "img-src 'self' data:; connect-src 'none'")
   reply.view("/src/pages/index.hbs", params);
+  return reply;
+});
+
+fastify.get("/page-a", function (request, reply) {
+  let params = {
+    title: "Page B"
+  };
+
+  reply.view("/src/pages/page.hbs", params);
+  return reply;
+});
+
+fastify.get("/page-b", function (request, reply) {
+  let params = {
+    title: "Page B"
+  };
+
+  reply.header(`No-Vary-Search: params=("id")`);
+  reply.view("/src/pages/page.hbs", params);
   return reply;
 });
 
